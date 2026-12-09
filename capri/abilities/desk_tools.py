@@ -65,3 +65,4 @@ def email_draft(to: str, subject: str, body: str) -> str:
     except Exception as e:
         return f"couldn't open the mail app: {e}"
     return f"opened an email draft{' to ' + to if to else ''} about {subject!r}"
+ 
