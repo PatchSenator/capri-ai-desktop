@@ -652,4 +652,4 @@ def web_search(query: str, kind: str = "web") -> str:
     _browser(url, hint=query)
     label = {"images": "pictures of", "youtube": "YouTube for", "web": "Google for"}[kind]
     return f"opened {label} {query}"
- 
+  
