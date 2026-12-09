@@ -8,3 +8,4 @@ SHA-256 `b950e39f01af1d04ea623c8f6d8eb9b6ea5c477c637295fabf20631c85116bfb`.
 - Capri never installs it on its own. In Settings > VOICE > Her voice in your mic, the Set up button unpacks this zip as it is and opens VB-Audio's own setup. Windows asks the user to let it run, and the user installs the driver in it.
 
 To update it, replace the zip with VB-Audio's newer pack and change `PackHash` in `app/CableSetup.cs` to its SHA-256.
+ 
