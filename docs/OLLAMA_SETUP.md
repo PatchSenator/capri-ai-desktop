@@ -28,3 +28,4 @@ model: deepseek-r1:8b
 permissions:
   mode: ask
 ```
+ 
