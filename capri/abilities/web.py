@@ -188,3 +188,4 @@ def headlines(topic: str = "", n: int = 6) -> list[tuple[str, str]]:
     except Exception as e:
         print(f"[capri] news failed: {e}")
         return []
+ 
