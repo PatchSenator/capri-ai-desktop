@@ -451,4 +451,4 @@ class FxLayer(QWidget):
         g = self.geometry()
         self.fx.paint(p, g.x(), g.y())
         p.end()
-  
+   
