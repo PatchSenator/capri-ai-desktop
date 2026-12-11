@@ -130,3 +130,4 @@ def _palette(path: Path) -> list[QColor]:
     for (r, g, b), n in top:
         out += [QColor(min(255, r * 24 + 12), min(255, g * 24 + 12), min(255, b * 24 + 12))] * max(1, n // 40)
     return out or [QColor("#ff1460"), QColor("#2bff9a"), QColor("#1b0b2b")]
+ 
