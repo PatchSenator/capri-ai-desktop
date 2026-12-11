@@ -290,3 +290,4 @@ class Portal(QWidget):
                 y = box.top() + (8 + 11 * i) * k
                 p.drawLine(QPointF(box.left() - 8 * k, y), QPointF(box.left() - (8 + ln) * k, y + 6 * k))
         p.restore()
+ 
