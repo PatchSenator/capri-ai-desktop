@@ -1463,3 +1463,4 @@ def main():
     app.setQuitOnLastWindowClosed(False)
     app.desk = DeskApp()  # kept alive with the app
     sys.exit(app.exec())
+ 
