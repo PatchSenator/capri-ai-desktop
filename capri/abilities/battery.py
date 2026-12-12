@@ -51,4 +51,4 @@ def low(st) -> bool:
 
 def fine(st) -> bool:
     return not st or st[1] or st[0] > OK
- 
+  
