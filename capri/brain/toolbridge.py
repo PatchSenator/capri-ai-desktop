@@ -140,3 +140,4 @@ self.thread.start()
 def a_never(agent, title: str) -> bool:
     words = (agent.settings.get("never_look") if hasattr(agent.settings, "get") else []) or []
     return any(w and w.lower() in (title or "").lower() for w in words)
+ 
