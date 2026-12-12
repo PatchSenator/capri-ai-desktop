@@ -288,3 +288,4 @@ def stop_sound() -> None:
             winsound.PlaySound(None, winsound.SND_PURGE)
         except Exception:
             pass
+ 
