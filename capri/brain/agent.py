@@ -1846,3 +1846,4 @@ def _clean(text: str) -> str:
     text = _ASSISTANT.sub("I'm Capri, the glitch living in your rig", text)
     text = re.sub(r"\b(?:your|an?)\s+(?:smart\s+|AI\s+|virtual\s+|personal\s+)*assistant\b", "your favorite glitch", text, flags=re.I)
     return re.sub(r"\s{2,}", " ", text).strip()
+ 
