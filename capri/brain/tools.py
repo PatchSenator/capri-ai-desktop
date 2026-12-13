@@ -283,4 +283,4 @@ def dispatch(agent, name: str, raw, reply, context: list[str]) -> str:
             print(f"[capri] tool {name} failed: {e}")
             return f"(The {name} tool hit an error: {e})"
     return " ".join([direct] + context[before:])[:1500] or "Done."
-   
+    
