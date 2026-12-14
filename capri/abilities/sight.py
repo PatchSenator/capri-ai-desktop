@@ -242,3 +242,4 @@ def _rgb(image, max_side: int):
     if max(image.size) > max_side:
         image.thumbnail((max_side, max_side))
     return image
+ 
