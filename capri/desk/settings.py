@@ -50,3 +50,4 @@ class Settings(dict):
             self.path.write_text(json.dumps(dict(self), indent=2), encoding="utf-8")
         except OSError as e:
             print(f"[capri] couldn't save settings: {e}")
+ 
