@@ -741,3 +741,4 @@ def create(cfg: dict) -> LLM:
     except Exception as e:  # keep the overlay alive even without a brain
         print(f"[capri] LLM load failed: {e}")
         return OfflineLLM(e)
+ 
