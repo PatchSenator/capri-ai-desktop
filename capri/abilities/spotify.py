@@ -200,3 +200,4 @@ def _media_key(action: str) -> str:
     ctypes.windll.user32.keybd_event(vk, 0, 0, 0)
     ctypes.windll.user32.keybd_event(vk, 0, 2, 0)
     return f"sent {action}"
+ 
