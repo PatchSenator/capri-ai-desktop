@@ -355,3 +355,4 @@ class Chip(QWidget):
 
     def contextMenuEvent(self, e):
         self.menu.emit()
+ 
