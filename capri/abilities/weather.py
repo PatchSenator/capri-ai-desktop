@@ -54,4 +54,4 @@ def report(city: str) -> str | None:
     return (f"Weather in {where}: right now {round(c['temperature_2m'])}°C (feels like "
             f"{round(c['apparent_temperature'])}°C), {_CODES.get(c['weather_code'], 'mixed')}, wind "
             f"{round(c['wind_speed_10m'])} km/h. Today: {day(0)}. Tomorrow: {day(1)}.")
-  
+   
