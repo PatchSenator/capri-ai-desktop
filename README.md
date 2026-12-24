@@ -2,7 +2,6 @@
 
 **Capri AI Desktop** turns your Windows 10/11 screen into an interactive cyberpunk workspace. Instead of staring at a dark terminal, you get a visual desktop pet and AI operator that perches on your windows, talks in 80 languages, joins Discord voice calls, and automates tasks through **Claude Code**, **Codex**, **Ollama**, **DeepSeek**, and **MCP servers**.
 
-
 <div align="center">
 
   <br>
