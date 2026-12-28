@@ -59,6 +59,8 @@ def _aimlapi(query: str, n: int) -> list[dict]:
                      json={"tool": "web/search", "input": {"query": query, "max_results": max(1, min(n, 20))},
                            "max_cost_usd": 0.05, "wait_ms": 10000})
     r.raise_for_status()
+    if r.is_redirect:  # not followed, see above
+        raise RuntimeError(f"redirected ({r.status_code}), not following")
     d = r.json()
     if r.status_code != 200 or d.get("is_error") or d.get("status") != "completed":  # 202 = still queued
         raise RuntimeError((d.get("error") or {}).get("message") or f"run {d.get('status', r.status_code)}")

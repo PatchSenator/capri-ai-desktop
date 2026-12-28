@@ -42,7 +42,8 @@ def _session(answer):
 
 
 DONE = {"status": "completed", "is_error": False,
-        "output": {"results": [{"title": "Night City", "url": "https://example.com/nc", "snippet": "<b>Night</b> City"}]}}
+        "output": {"results": [{"title": "Night City", "url": "https://example.com/nc",
+                                "snippet": "<b>Night</b> City"}]}}
 
 
 class Provider(unittest.TestCase):
