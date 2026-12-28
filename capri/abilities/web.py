@@ -1,6 +1,6 @@
 """Her netrunning: web search and reading pages, boiled down to plain text she can answer from. Search goes through
-Brave's Search API or a SearXNG instance when one is set in config.yaml (search:), else keyless Wikipedia +
-DuckDuckGo instant answers. Nothing is logged or saved."""
+Brave's Search API, a SearXNG instance or AI/ML API's Toolbox when one is set in config.yaml (search:), else
+keyless Wikipedia + DuckDuckGo instant answers. Nothing is logged or saved."""
 from __future__ import annotations
 
 import html
@@ -27,7 +27,7 @@ def _text(fragment: str) -> str:
     return html.unescape(re.sub(r"<[^>]+>", "", fragment or "")).strip()
 
 
-CFG: dict = {}  # cfg["search"], set by the agent: brave_api_key / searxng_url
+CFG: dict = {}  # cfg["search"], set by the agent: brave_api_key / searxng_url / aimlapi_api_key
 
 
 def _brave(query: str, n: int) -> list[dict]:
@@ -45,6 +45,25 @@ def _searxng(query: str, n: int) -> list[dict]:
     r.raise_for_status()
     return [{"title": h.get("title", ""), "url": h.get("url", ""), "snippet": _text(h.get("content"))}
             for h in r.json().get("results", [])[:n]]
+
+
+AIMLAPI_TOOLS = "https://tools.aimlapi.com/v1/tools/run"
+
+
+def _aimlapi(query: str, n: int) -> list[dict]:
+    """AI/ML API's Toolbox web/search (key at https://aimlapi.com/app/keys, billed per search). The key goes on this
+    one request only, never on the shared session (read() fetches any URL with it), and redirects aren't followed
+    so the key can't be forwarded to another host."""
+    r = _http().post(AIMLAPI_TOOLS, timeout=15, allow_redirects=False,
+                     headers={"Authorization": f"Bearer {CFG['aimlapi_api_key']}", "Accept": "application/json"},
+                     json={"tool": "web/search", "input": {"query": query, "max_results": max(1, min(n, 20))},
+                           "max_cost_usd": 0.05, "wait_ms": 10000})
+    r.raise_for_status()
+    d = r.json()
+    if r.status_code != 200 or d.get("is_error") or d.get("status") != "completed":  # 202 = still queued
+        raise RuntimeError((d.get("error") or {}).get("message") or f"run {d.get('status', r.status_code)}")
+    return [{"title": h.get("title", ""), "url": h.get("url", ""), "snippet": _text(h.get("snippet"))}
+            for h in (d.get("output") or {}).get("results", [])[:n]]
 
 
 def _keyless(query: str, n: int) -> list[dict]:
@@ -66,13 +85,17 @@ def _keyless(query: str, n: int) -> list[dict]:
 
 
 def provider() -> str:
-    return "brave" if CFG.get("brave_api_key") else "searxng" if CFG.get("searxng_url") else "keyless"
+    if CFG.get("brave_api_key"):
+        return "brave"
+    if CFG.get("searxng_url"):
+        return "searxng"
+    return "aimlapi" if CFG.get("aimlapi_api_key") else "keyless"
 
 
 def search(query: str, n: int = 5) -> list[dict]:
     """[{title, url, snippet}], best first. Empty if the search is down."""
     try:
-        return {"brave": _brave, "searxng": _searxng, "keyless": _keyless}[provider()](query, n)
+        return {"brave": _brave, "searxng": _searxng, "aimlapi": _aimlapi, "keyless": _keyless}[provider()](query, n)
     except Exception as e:
         print(f"[capri] search ({provider()}) failed: {e}")
         return []
