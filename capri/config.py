@@ -100,9 +100,10 @@ DEFAULTS: dict = {
         "redirect_uri": "http://127.0.0.1:9999/callback",
     },
     "memory": {"file": "data/memory.json", "history_turns": 12},
-    # web search: a Brave Search API key (free tier: https://brave.com/search/api/) or a SearXNG instance's URL;
-    # with neither she still looks things up on Wikipedia + DuckDuckGo instant answers
-    "search": {"brave_api_key": "", "searxng_url": ""},
+    # web search: a Brave Search API key (free tier: https://brave.com/search/api/), a SearXNG instance's URL or an
+    # AI/ML API key (Toolbox web search, paid per search: https://aimlapi.com/app/keys), tried in that order;
+    # with none she still looks things up on Wikipedia + DuckDuckGo instant answers
+    "search": {"brave_api_key": "", "searxng_url": "", "aimlapi_api_key": ""},
     "tools": {"files_dir": ""},  # where the text files she writes go ("" = Documents/Capri)
     # MCP servers she can use as tools (capri/abilities/mcp.py has an example)
     "mcp": {"servers": {}},
